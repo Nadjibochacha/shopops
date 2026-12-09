@@ -4,11 +4,11 @@ data "aws_iam_role" "lab" {
 
 resource "aws_ecr_repository" "service" {
   for_each = toset([
-    "retail-ui",
-    "retail-catalog",
-    "retail-cart",
-    "retail-orders",
-    "retail-checkout",
+    "ui",
+    "catalog",
+    "cart",
+    "orders",
+    "checkout",
   ])
 
   name                 = each.key
@@ -23,6 +23,7 @@ resource "aws_ecr_repository" "service" {
   }
 
   tags = {
-    Name = each.key
+    Name    = each.key
+    Project = "ShopOps"
   }
 }
